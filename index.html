@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre Payable Statement</title>
+    <style>
+        body
+        {
+            font-family: 'Segoe UI' , Arial, sans-serif;
+            margin: 20px;
+            background: #fff;
+            color: #333;
+        }
+        
+        h1
+        {
+            text-align: center;
+            background-color: #f4b183;
+            color: #000;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .info-table
+        {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .info-table td
+        {
+            padding: 8px 12px;
+            border: none;
+            font-size: 14px;
+        }
+        
+        .main-table
+        {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        
+        .main-table th, .main-table td
+        {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+            min-width: 80px;
+        }
+        
+        .main-table th
+        {
+            background-color: #f8dcc0;
+            font-weight: bold;
+        }
+        
+        .section-header
+        {
+            background-color: #fde9d9;
+            font-weight: bold;
+            text-align: left;
+        }
+        
+        tr:nth-child(even)
+        {
+            background-color: #fafafa;
+        }
+        
+        @media (max-width: 768px)
+        {
+            .main-table, .main-table thead, .main-table tbody, .main-table th, .main-table td, .main-table tr
+            {
+                display: block;
+            }
+        
+            .main-table tr
+            {
+                margin-bottom: 15px;
+                border-bottom: 2px solid #ddd;
+            }
+        
+            .main-table td
+            {
+                text-align: right;
+                padding-left: 50%;
+                position: relative;
+                min-width: 100px;
+            }
+        
+            .main-table td::before
+            {
+                content: attr(data-label);
+                position: absolute;
+                left: 10px;
+                width: 45%;
+                text-align: left;
+                font-weight: bold;
+            }
+        
+            .main-table thead
+            {
+                display: none;
+            }
+        }
+        
+        button
+        {
+            background: #f4b183;
+            border: none;
+            padding: 10px 18px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        
+        button:hover
+        {
+            background: #e39c63;
+        }
+        
+        /* Stylish Dropdown CSS */
+        select
+        {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-color: #fff8f2;
+            border: 1px solid #ccc;
+            padding: 5px 30px 5px 10px;
+            font-size: 13px;
+            border-radius: 6px;
+            outline: none;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+            background-color: #fff;
+            background-image: url('data:image/svg+xml;charset=US-ASCII,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><polygon points="0,0 12,0 6,6" fill="%23666"/></svg>'); /* custom arrow */
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 12px;
+            cursor: pointer;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        select:hover
+        {
+            border-color: #f4b183;
+            box-shadow: 0 0 4px rgba(244,177,131,0.4);
+        }
+        
+        select:focus
+        {
+            border-color: #e39c63;
+            box-shadow: 0 0 6px rgba(227,156,99,0.6);
+        }
+        
+        /* Add custom dropdown arrow */
+        td select
+        {
+            background-image: linear-gradient(45deg, transparent 50%, #f4b183 50%), linear-gradient(135deg, #f4b183 50%, transparent 50%);
+            background-size: 5px 5px, 5px 5px;
+            background-repeat: no-repeat;
+            top: 0px;
+            left: -1px;
+        }
+        
+        /* Stylish Textbox CSS */
+        input[type="text"]
+        {
+            width: 90px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background-color: #fff8f2;
+            font-size: 13px;
+            text-align: right;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        
+        input[type="text"]:hover
+        {
+            border-color: #f4b183;
+            box-shadow: 0 0 4px rgba(244,177,131,0.4);
+        }
+        
+        input[type="text"]:focus
+        {
+            border-color: #e39c63;
+            box-shadow: 0 0 6px rgba(227,156,99,0.6);
+            background-color: #fff;
+        }
+        
+        .payment-container
+        {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        
+        
+        input[type="date"]
+        {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            width: 120px;
+        }
+        
+        input[type="date"]:focus
+        {
+            border-color: #007BFF;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+            outline: none;
+        }
+        .main-table td.tdBig
+        {
+           min-width:160px; 
+            
+        }
+    </style>
+</head>
+<body>
+    <h1>
+        Pre Payable Statement</h1>
+    <table class="info-table">
+        <tr>
+            <td>
+                <strong>Company </strong>&nbsp;:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </strong>
+                <select>
+                    <option value="Yes" selected>SGX Minerals Private Limited</option>
+                </select>
+            </td>
+            <td>
+                <strong>Branch </strong>&nbsp;:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </strong>
+                <select>
+                    <option value="Yes" selected>All</option>
+                    <option value="Yes">Anakapalli</option>
+                    <option value="Yes">Mumbai</option>
+                    <option value="Yes">Atchutapuram</option>
+                    <option value="Yes">Beawar</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <strong>Service Type :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </strong>
+                <select>
+                    <option value="Yes" selected>All</option>
+                    <option value="No">Transporter</option>
+                    <option value="No">Fuel</option>
+                    <option value="No">Material Purchase</option>
+                    <option value="No">Spare Part</option>
+                    <option value="No">Equipment Lease</option>
+                    <option value="No">Labour</option>
+                    <option value="No">Repair & Maintanance</option>
+                    <option value="No">Rent</option>
+                    <option value="No">Plant AMC</option>
+                    <option value="No">Plant OMC</option>
+                </select>
+            </td>
+            <td>
+                <strong>Date :&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong>
+                <input id="Date1" name="paymentDate0" type="date" value="06/10/2025" />
+            </td>
+        </tr>
+    </table>
+    <table class="main-table">
+        <thead>
+            <tr>
+                <th rowspan="2">
+                    Service Type
+                </th>
+                <th rowspan="2">
+                    Vendor Name
+                </th>
+                <th rowspan="2">
+                    Bill No
+                </th>
+                <th rowspan="2">
+                    Bill Date
+                </th>
+                <th rowspan="2">
+                    Bill Amount
+                </th>
+                <th rowspan="2">
+                    Is GST Applicable
+                </th>
+                <th colspan="3">
+                    GST AMount
+                </th>
+                <th colspan="2">
+                    TDS
+                </th>
+                <th rowspan="2">
+                    Net Payable Amt
+                </th>
+                <th rowspan="2">
+                    Based On
+                </th>
+                <th rowspan="2">
+                    Credit Day
+                </th>
+                <th rowspan="2">
+                    Due Date
+                </th>
+                <th rowspan="2">
+                    Days Pending
+                </th>
+                <th rowspan="2">
+                    Priority
+                </th>
+                <th rowspan="2">
+                    Balance Amt
+                </th>
+                <th rowspan="2">
+                    Payable Amt
+                </th>
+                <th rowspan="2">
+                    Date For Payment
+                </th>
+                <th rowspan="2">
+                    View/Upload<br/> Bill Copy
+                </th>
+                <th rowspan="2">
+                    History Of Bill
+                </th>
+                <th rowspan="2">
+                    Select
+                </th>
+            </tr>
+            <tr>
+                <th>
+                    CGST
+                </th>
+                <th>
+                    SGST
+                </th>
+                <th>
+                    IGST
+                </th>
+                <th>
+                    TDS Type
+                </th>
+                <th>
+                    TDS Amt
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td data-label="Service Type" rowspan="2">
+                    Transporter
+                </td>
+                <td data-label="Vendor Name">
+                    ABC Logistics
+                </td>
+                <td data-label="Bill No">
+                    TR001
+                </td>
+                <td data-label="Bill Date">
+                    01-Oct-2025
+                </td>
+                <td data-label="Bill Amount">
+                    ₹50,000
+                </td>
+                <td data-label="GST Applicable">
+                    <select>
+                        <option value="Yes" selected>Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </td>
+                <td data-label="CGST" class="tdBig">
+                   <div style="float:left;"> <input type="text" value="9.00" style="width: 50px;" /><strong>(%) -
+                       </strong></div>
+                   <div style="float:left;"><input type="text" value="1250" style="width: 50px;" /></div>
+                </td>
+                <td data-label="SGST"  class="tdBig">
+                   <div style="float:left;"> <input type="text" value="9.00" style="width: 50px;" /><strong>(%) -
+                       </strong></div>
+                   <div style="float:left;"><input type="text" value="1250" style="width: 50px;" /></div>
+                </td>
+                <td data-label="IGST">
+                    -
+                </td>
+                <td data-label="TDS Type">
+                    <select>
+                        <option value="Yes" selected>TDS on Contract</option>
+                        <option value="No">TDS on Purchase</option>
+                    </select>
+                </td>
+                <td data-label="TDS Amt" 
+                   class="tdBig">
+                   <div style="float:left;"> <input type="text" value="2.00" style="width: 50px;" /><strong>(%) -
+                       </strong></div>
+                   <div style="float:left;"><input type="text" value="1000" style="width: 50px;" /></div>
+                <td data-label="Net Payable Amt">
+                    ₹49,000
+                </td>
+                <td data-label="Based On">
+                    Bill Submission
+                </td>
+                <td data-label="Credit Day">
+                    30
+                </td>
+                <td data-label="Due Date">
+                    31-Oct-2025
+                </td>
+                <td data-label="Days Pending">
+                    5
+                </td>
+                <td data-label="Priority">
+                    High
+                </td>
+                <td data-label="Balance Amt">
+                    ₹49,000
+                </td>
+                <td data-label="Payable Amt">
+                    <input type="text" placeholder="Enter amount" value="">
+                </td>
+                <td data-label="Date For Payment">
+                    <input id="paymentDate" name="paymentDate" type="date" />
+                </td>
+                <td data-label="View Bill Copy">
+                    <a href="#">View</a>
+                </td>
+                <td data-label="History Of Bill">
+                    <a href="#">History</a>
+                </td>
+                <td data-label="Select">
+                    <input type="checkbox">
+                </td>
+            </tr>
+            <tr>
+                <td data-label="Vendor Name">
+                    PQR Logistics
+                </td>
+                <td data-label="Bill No">
+                    TR002
+                </td>
+                <td data-label="Bill Date">
+                    02-Oct-2025
+                </td>
+                <td data-label="Bill Amount">
+                    ₹1,00,000
+                </td>
+                <td data-label="GST Applicable">
+                    <select>
+                        <option value="Yes" selected>Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </td>
+                <td data-label="CGST">
+                    ₹2,500
+                </td>
+                <td data-label="SGST">
+                    ₹2,500
+                </td>
+                <td data-label="IGST">
+                    -
+                </td>
+                <td data-label="TDS Type">
+                    <select>
+                        <option value="Yes" selected>TDS on Contract</option>
+                        <option value="No">TDS on Purchase</option>
+                    </select>
+                </td>
+                <td data-label="TDS Amt">
+                    ₹2,000
+                </td>
+                <td data-label="Net Payable Amt">
+                    ₹98,000
+                </td>
+                <td data-label="Based On">
+                    Bill Submission
+                </td>
+                <td data-label="Credit Day">
+                    30
+                </td>
+                <td data-label="Due Date">
+                    31-Oct-2025
+                </td>
+                <td data-label="Days Pending">
+                    5
+                </td>
+                <td data-label="Priority">
+                    High
+                </td>
+                <td data-label="Balance Amt">
+                    ₹98,000
+                </td>
+                <td data-label="Payable Amt">
+                    <input type="text" placeholder="Enter amount" value="">
+                </td>
+                <td data-label="Date For Payment">
+                    <input id="paymentDate0" name="paymentDate0" type="date" />
+                </td>
+                <td data-label="View Bill Copy">
+                    <a href="#">View</a>
+                </td>
+                <td data-label="History Of Bill">
+                    <a href="#">History</a>
+                </td>
+                <td data-label="Select">
+                    <input type="checkbox">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Fuel
+                </td>
+                <td>
+                    XYZ Fuels
+                </td>
+                <td>
+                    FU101
+                </td>
+                <td>
+                    28-Sep-2025
+                </td>
+                <td>
+                    ₹25,000
+                </td>
+                <td>
+                    <select>
+                        <option value="Yes" selected>Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </td>
+                <td>
+                    ₹625
+                </td>
+                <td>
+                    ₹625
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    <select>
+                        <option value="Yes" selected>TDS on Contract</option>
+                        <option value="No">TDS on Purchase</option>
+                    </select>
+                </td>
+                <td>
+                    ₹500
+                </td>
+                <td>
+                    ₹24,500
+                </td>
+                <td>
+                    Bill Submission
+                </td>
+                <td>
+                    15
+                </td>
+                <td>
+                    13-Oct-2025
+                </td>
+                <td>
+                    8
+                </td>
+                <td>
+                    Medium
+                </td>
+                <td>
+                    ₹24,500
+                </td>
+                <td>
+                    <input type="text" placeholder="Enter amount" value="">
+                </td>
+                <td>
+                    <input id="paymentDate1" name="paymentDate1" type="date" />
+                </td>
+                <td>
+                    <a href="#">View</a>
+                </td>
+                <td>
+                    <a href="#">History</a>
+                </td>
+                <td>
+                    <input type="checkbox">
+                </td>
+            </tr>
+            <tr>
+                <td data-label="Service Type" rowspan="2">
+                    Material Purchase
+                </td>
+                <td data-label="Vendor Name">
+                    ABC India Pvt Ltd
+                </td>
+                <td data-label="Bill No">
+                    MP001
+                </td>
+                <td data-label="Bill Date">
+                    01-Oct-2025
+                </td>
+                <td data-label="Bill Amount">
+                    ₹50,000
+                </td>
+                <td data-label="GST Applicable">
+                    <select>
+                        <option value="Yes">Yes</option>
+                        <option value="No" selected>No</option>
+                    </select>
+                </td>
+                <td data-label="CGST">
+                    ₹1,250
+                </td>
+                <td data-label="SGST">
+                    ₹1,250
+                </td>
+                <td data-label="IGST">
+                    -
+                </td>
+                <td data-label="TDS Type">
+                    <select>
+                        <option value="Yes">TDS on Contract</option>
+                        <option value="No" selected>TDS on Purchase</option>
+                    </select>
+                </td>
+                <td data-label="TDS Amt">
+                    ₹1,000
+                </td>
+                <td data-label="Net Payable Amt">
+                    ₹49,000
+                </td>
+                <td data-label="Based On">
+                    Bill Submission
+                </td>
+                <td data-label="Credit Day">
+                    30
+                </td>
+                <td data-label="Due Date">
+                    31-Oct-2025
+                </td>
+                <td data-label="Days Pending">
+                    5
+                </td>
+                <td data-label="Priority">
+                    High
+                </td>
+                <td data-label="Balance Amt">
+                    ₹49,000
+                </td>
+                <td data-label="Payable Amt">
+                    <input type="text" placeholder="Enter amount" value="">
+                </td>
+                <td data-label="Date For Payment">
+                    <input id="paymentDate2" name="paymentDate2" type="date" />
+                </td>
+                <td data-label="View Bill Copy">
+                    <a href="#">View</a>
+                </td>
+                <td data-label="History Of Bill">
+                    <a href="#">History</a>
+                </td>
+                <td data-label="Select">
+                    <input type="checkbox">
+                </td>
+            </tr>
+            <tr>
+                <td data-label="Vendor Name">
+                    PQR India Pvt Ltd
+                </td>
+                <td data-label="Bill No">
+                    MP002
+                </td>
+                <td data-label="Bill Date">
+                    02-Oct-2025
+                </td>
+                <td data-label="Bill Amount">
+                    ₹1,00,000
+                </td>
+                <td data-label="GST Applicable">
+                    <select>
+                        <option value="Yes" selected>Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </td>
+                <td data-label="CGST">
+                    ₹2,500
+                </td>
+                <td data-label="SGST">
+                    ₹2,500
+                </td>
+                <td data-label="IGST">
+                    -
+                </td>
+                <td data-label="TDS Type">
+                    <select>
+                        <option value="Yes" selected>TDS on Contract</option>
+                        <option value="No">TDS on Purchase</option>
+                    </select>
+                </td>
+                <td data-label="TDS Amt">
+                    ₹2,000
+                </td>
+                <td data-label="Net Payable Amt">
+                    ₹98,000
+                </td>
+                <td data-label="Based On">
+                    Bill Submission
+                </td>
+                <td data-label="Credit Day">
+                    30
+                </td>
+                <td data-label="Due Date">
+                    31-Oct-2025
+                </td>
+                <td data-label="Days Pending">
+                    5
+                </td>
+                <td data-label="Priority">
+                    High
+                </td>
+                <td data-label="Balance Amt">
+                    ₹98,000
+                </td>
+                <td data-label="Payable Amt">
+                    <input type="text" placeholder="Enter amount" value="">
+                </td>
+                <td data-label="Date For Payment">
+                    <input id="paymentDate3" name="paymentDate3" type="date" />
+                </td>
+                <td data-label="View Bill Copy">
+                    <a href="#">View</a>
+                </td>
+                <td data-label="History Of Bill">
+                    <a href="#">History</a>
+                </td>
+                <td data-label="Select">
+                    <input type="checkbox">
+                </td>
+            </tr>
+            <tr>
+                <td data-label="Service Type" rowspan="2">
+                    Equipment Lease
+                </td>
+                <td data-label="Vendor Name">
+                    ABC India Pvt Ltd
+                </td>
+                <td data-label="Bill No">
+                    MP001
+                </td>
+                <td data-label="Bill Date">
+                    01-Oct-2025
+                </td>
+                <td data-label="Bill Amount">
+                    ₹50,000
+                </td>
+                <td data-label="GST Applicable">
+                    <select>
+                        <option value="Yes" selected>Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </td>
+                <td data-label="CGST">
+                    ₹1,250
+                </td>
+                <td data-label="SGST">
+                    ₹1,250
+                </td>
+                <td data-label="IGST">
+                    -
+                </td>
+                <td data-label="TDS Type">
+                    <select>
+                        <option value="Yes" selected>TDS on Contract</option>
+                        <option value="No">TDS on Purchase</option>
+                    </select>
+                </td>
+                <td data-label="TDS Amt">
+                    ₹1,000
+                </td>
+                <td data-label="Net Payable Amt">
+                    ₹49,000
+                </td>
+                <td data-label="Based On">
+                    Bill Submission
+                </td>
+                <td data-label="Credit Day">
+                    30
+                </td>
+                <td data-label="Due Date">
+                    31-Oct-2025
+                </td>
+                <td data-label="Days Pending">
+                    5
+                </td>
+                <td data-label="Priority">
+                    High
+                </td>
+                <td data-label="Balance Amt">
+                    ₹49,000
+                </td>
+                <td data-label="Payable Amt">
+                    <input type="text" placeholder="Enter amount" value="">
+                </td>
+                <td data-label="Date For Payment">
+                    <input id="paymentDate4" name="paymentDate4" type="date" />
+                </td>
+                <td data-label="View Bill Copy">
+                    <a href="#">View</a>
+                </td>
+                <td data-label="History Of Bill">
+                    <a href="#">History</a>
+                </td>
+                <td data-label="Select">
+                    <input type="checkbox">
+                </td>
+            </tr>
+            <tr>
+                <td data-label="Vendor Name">
+                    PQR India Pvt Ltd
+                </td>
+                <td data-label="Bill No">
+                    MP002
+                </td>
+                <td data-label="Bill Date">
+                    02-Oct-2025
+                </td>
+                <td data-label="Bill Amount">
+                    ₹1,00,000
+                </td>
+                <td data-label="GST Applicable">
+                    <select>
+                        <option value="Yes" selected>Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </td>
+                <td data-label="CGST">
+                    ₹2,500
+                </td>
+                <td data-label="SGST">
+                    ₹2,500
+                </td>
+                <td data-label="IGST">
+                    -
+                </td>
+                <td data-label="TDS Type">
+                    <select>
+                        <option value="Yes" selected>TDS on Contract</option>
+                        <option value="No">TDS on Purchase</option>
+                    </select>
+                </td>
+                <td data-label="TDS Amt">
+                    ₹2,000
+                </td>
+                <td data-label="Net Payable Amt">
+                    ₹98,000
+                </td>
+                <td data-label="Based On">
+                    Bill Submission
+                </td>
+                <td data-label="Credit Day">
+                    30
+                </td>
+                <td data-label="Due Date">
+                    31-Oct-2025
+                </td>
+                <td data-label="Days Pending">
+                    5
+                </td>
+                <td data-label="Priority">
+                    High
+                </td>
+                <td data-label="Balance Amt">
+                    ₹98,000
+                </td>
+                <td data-label="Payable Amt">
+                    <input type="text" placeholder="Enter amount" value="">
+                </td>
+                <td data-label="Date For Payment">
+                    <input id="paymentDate5" name="paymentDate5" type="date" />
+                </td>
+                <td data-label="View Bill Copy">
+                    <a href="#">View</a>
+                </td>
+                <td data-label="History Of Bill">
+                    <a href="#">History</a>
+                </td>
+                <td data-label="Select">
+                    <input type="checkbox">
+                </td>
+            </tr>
+            <tr>
+                <td data-label="Service Type" rowspan="2">
+                    Spare Part
+                </td>
+                <td data-label="Vendor Name">
+                    ABC India Pvt Ltd
+                </td>
+                <td data-label="Bill No">
+                    MP001
+                </td>
+                <td data-label="Bill Date">
+                    01-Oct-2025
+                </td>
+                <td data-label="Bill Amount">
+                    ₹50,000
+                </td>
+                <td data-label="GST Applicable">
+                    <select>
+                        <option value="Yes" selected>Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </td>
+                <td data-label="CGST">
+                    ₹1,250
+                </td>
+                <td data-label="SGST">
+                    ₹1,250
+                </td>
+                <td data-label="IGST">
+                    -
+                </td>
+                <td data-label="TDS Type">
+                    <select>
+                        <option value="Yes" selected>TDS on Contract</option>
+                        <option value="No">TDS on Purchase</option>
+                    </select>
+                </td>
+                <td data-label="TDS Amt">
+                    ₹1,000
+                </td>
+                <td data-label="Net Payable Amt">
+                    ₹49,000
+                </td>
+                <td data-label="Based On">
+                    Bill Submission
+                </td>
+                <td data-label="Credit Day">
+                    30
+                </td>
+                <td data-label="Due Date">
+                    31-Oct-2025
+                </td>
+                <td data-label="Days Pending">
+                    5
+                </td>
+                <td data-label="Priority">
+                    High
+                </td>
+                <td data-label="Balance Amt">
+                    ₹49,000
+                </td>
+                <td data-label="Payable Amt">
+                    <input type="text" placeholder="Enter amount" value="">
+                </td>
+                <td data-label="Date For Payment">
+                    <input id="paymentDate6" name="paymentDate6" type="date" />
+                </td>
+                <td data-label="View Bill Copy">
+                    <a href="#">View</a>
+                </td>
+                <td data-label="History Of Bill">
+                    <a href="#">History</a>
+                </td>
+                <td data-label="Select">
+                    <input type="checkbox">
+                </td>
+            </tr>
+            <tr>
+                <td data-label="Vendor Name">
+                    PQR India Pvt Ltd
+                </td>
+                <td data-label="Bill No">
+                    MP002
+                </td>
+                <td data-label="Bill Date">
+                    02-Oct-2025
+                </td>
+                <td data-label="Bill Amount">
+                    ₹1,00,000
+                </td>
+                <td data-label="GST Applicable">
+                    <select>
+                        <option value="Yes" selected>Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </td>
+                <td data-label="CGST">
+                    ₹2,500
+                </td>
+                <td data-label="SGST">
+                    ₹2,500
+                </td>
+                <td data-label="IGST">
+                    -
+                </td>
+                <td data-label="TDS Type">
+                    <select>
+                        <option value="Yes" selected>TDS on Contract</option>
+                        <option value="No">TDS on Purchase</option>
+                    </select>
+                </td>
+                <td data-label="TDS Amt">
+                    ₹2,000
+                </td>
+                <td data-label="Net Payable Amt">
+                    ₹98,000
+                </td>
+                <td data-label="Based On">
+                    Bill Submission
+                </td>
+                <td data-label="Credit Day">
+                    30
+                </td>
+                <td data-label="Due Date">
+                    31-Oct-2025
+                </td>
+                <td data-label="Days Pending">
+                    5
+                </td>
+                <td data-label="Priority">
+                    High
+                </td>
+                <td data-label="Balance Amt">
+                    ₹98,000
+                </td>
+                <td data-label="Payable Amt">
+                    <input type="text" placeholder="Enter amount" value="">
+                </td>
+                <td data-label="Date For Payment">
+                    <input id="paymentDate7" name="paymentDate7" type="date" />
+                </td>
+                <td data-label="View Bill Copy">
+                    <a href="#">View</a>
+                </td>
+                <td data-label="History Of Bill">
+                    <a href="#">History</a>
+                </td>
+                <td data-label="Select">
+                    <input type="checkbox">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Labour
+                </td>
+                <td>
+                    Shakti Enterprises
+                </td>
+                <td>
+                    LB202
+                </td>
+                <td>
+                    25-Sep-2025
+                </td>
+                <td>
+                    ₹80,000
+                </td>
+                <td>
+                    <select>
+                        <option value="Yes">Yes</option>
+                        <option value="No" selected>No</option>
+                    </select>
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    Work Order
+                </td>
+                <td>
+                    45
+                </td>
+                <td>
+                    09-Nov-2025
+                </td>
+                <td>
+                    12
+                </td>
+                <td>
+                    High
+                </td>
+                <td>
+                    ₹78,400
+                </td>
+                <td>
+                    <input type="text" placeholder="Enter amount" value="">
+                </td>
+                <td>
+                    <input id="paymentDate8" name="paymentDate8" type="date" />
+                </td>
+                <td>
+                    <a href="#">View</a>
+                </td>
+                <td>
+                    <a href="#">History</a>
+                </td>
+                <td>
+                    <input type="checkbox">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Plant AMC
+                </td>
+                <td>
+                    Shakti Enterprises
+                </td>
+                <td>
+                    LB202
+                </td>
+                <td>
+                    25-Sep-2025
+                </td>
+                <td>
+                    ₹80,000
+                </td>
+                <td>
+                    <select>
+                        <option value="Yes">Yes</option>
+                        <option value="No" selected>No</option>
+                    </select>
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    Work Order
+                </td>
+                <td>
+                    45
+                </td>
+                <td>
+                    09-Nov-2025
+                </td>
+                <td>
+                    12
+                </td>
+                <td>
+                    High
+                </td>
+                <td>
+                    ₹78,400
+                </td>
+                <td>
+                    <input type="text" placeholder="Enter amount" value="">
+                </td>
+                <td>
+                    <input id="paymentDate9" name="paymentDate9" type="date" />
+                </td>
+                <td>
+                    <a href="#">View</a>
+                </td>
+                <td>
+                    <a href="#">History</a>
+                </td>
+                <td>
+                    <input type="checkbox">
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    Plant OMC
+                </td>
+                <td>
+                    Shakti Enterprises
+                </td>
+                <td>
+                    LB202
+                </td>
+                <td>
+                    25-Sep-2025
+                </td>
+                <td>
+                    ₹80,000
+                </td>
+                <td>
+                    <select>
+                        <option value="Yes">Yes</option>
+                        <option value="No" selected>No</option>
+                    </select>
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    -
+                </td>
+                <td>
+                    Work Order
+                </td>
+                <td>
+                    45
+                </td>
+                <td>
+                    09-Nov-2025
+                </td>
+                <td>
+                    12
+                </td>
+                <td>
+                    High
+                </td>
+                <td>
+                    ₹78,400
+                </td>
+                <td>
+                    <input type="text" placeholder="Enter amount" value="">
+                </td>
+                <td>
+                    <input id="paymentDate10" name="paymentDate10" type="date" />
+                </td>
+                <td>
+                    <a href="#">View</a>
+                </td>
+                <td>
+                    <a href="#">History</a>
+                </td>
+                <td>
+                    <input type="checkbox">
+                </td>
+            </tr>
+            <tr>
+                <td data-label="Service Type" rowspan="2">
+                    Rent
+                </td>
+                <td data-label="Vendor Name">
+                    ABC India Pvt Ltd
+                </td>
+                <td data-label="Bill No">
+                    MP001
+                </td>
+                <td data-label="Bill Date">
+                    01-Oct-2025
+                </td>
+                <td data-label="Bill Amount">
+                    ₹50,000
+                </td>
+                <td data-label="GST Applicable">
+                    <select>
+                        <option value="Yes" selected>Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </td>
+                <td data-label="CGST">
+                    ₹1,250
+                </td>
+                <td data-label="SGST">
+                    ₹1,250
+                </td>
+                <td data-label="IGST">
+                    -
+                </td>
+                <td data-label="TDS Type">
+                    <select>
+                        <option value="Yes" selected>TDS on Contract</option>
+                        <option value="No">TDS on Purchase</option>
+                    </select>
+                </td>
+                <td data-label="TDS Amt">
+                    ₹1,000
+                </td>
+                <td data-label="Net Payable Amt">
+                    ₹49,000
+                </td>
+                <td data-label="Based On">
+                    Bill Submission
+                </td>
+                <td data-label="Credit Day">
+                    30
+                </td>
+                <td data-label="Due Date">
+                    31-Oct-2025
+                </td>
+                <td data-label="Days Pending">
+                    5
+                </td>
+                <td data-label="Priority">
+                    High
+                </td>
+                <td data-label="Balance Amt">
+                    ₹49,000
+                </td>
+                <td data-label="Payable Amt">
+                    <input type="text" placeholder="Enter amount" value="">
+                </td>
+                <td data-label="Date For Payment">
+                    <input id="paymentDate11" name="paymentDate11" type="date" />
+                </td>
+                <td data-label="View Bill Copy">
+                    <a href="#">View</a>
+                </td>
+                <td data-label="History Of Bill">
+                    <a href="#">History</a>
+                </td>
+                <td data-label="Select">
+                    <input type="checkbox">
+                </td>
+            </tr>
+            <tr>
+                <td data-label="Vendor Name">
+                    PQR India Pvt Ltd
+                </td>
+                <td data-label="Bill No">
+                    MP002
+                </td>
+                <td data-label="Bill Date">
+                    02-Oct-2025
+                </td>
+                <td data-label="Bill Amount">
+                    ₹1,00,000
+                </td>
+                <td data-label="GST Applicable">
+                    <select>
+                        <option value="Yes" selected>Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                </td>
+                <td data-label="CGST">
+                    ₹2,500
+                </td>
+                <td data-label="SGST">
+                    ₹2,500
+                </td>
+                <td data-label="IGST">
+                    -
+                </td>
+                <td data-label="TDS Type">
+                    <select>
+                        <option value="Yes" selected>TDS on Contract</option>
+                        <option value="No">TDS on Purchase</option>
+                    </select>
+                </td>
+                <td data-label="TDS Amt">
+                    ₹2,000
+                </td>
+                <td data-label="Net Payable Amt">
+                    ₹98,000
+                </td>
+                <td data-label="Based On">
+                    Bill Submission
+                </td>
+                <td data-label="Credit Day">
+                    30
+                </td>
+                <td data-label="Due Date">
+                    31-Oct-2025
+                </td>
+                <td data-label="Days Pending">
+                    5
+                </td>
+                <td data-label="Priority">
+                    High
+                </td>
+                <td data-label="Balance Amt">
+                    ₹98,000
+                </td>
+                <td data-label="Payable Amt">
+                    <input type="text" placeholder="Enter amount" value="">
+                </td>
+                <td data-label="Date For Payment">
+                    <input id="paymentDate12" name="paymentDate12" type="date" />
+                </td>
+                <td data-label="View Bill Copy">
+                    <a href="#">View</a>
+                </td>
+                <td data-label="History Of Bill">
+                    <a href="#">History</a>
+                </td>
+                <td data-label="Select">
+                    <input type="checkbox">
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
